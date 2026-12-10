@@ -1,0 +1,4181 @@
+WEBVTT
+
+1
+00:00:00.870 --> 00:00:02.091
+Hello, hello, everyone.
+
+2
+00:00:02.271 --> 00:00:05.152
+I'm just back from Las Vegas, where last week I
+
+3
+00:00:05.232 --> 00:00:07.473
+attended my third AWS re:Invent.
+
+4
+00:00:08.234 --> 00:00:09.654
+I'm still a little bit jet-lagged,
+
+5
+00:00:09.874 --> 00:00:11.495
+but full of energy and new ideas.
+
+6
+00:00:12.176 --> 00:00:13.596
+And for those who don't know re:Invent,
+
+7
+00:00:13.856 --> 00:00:16.218
+it is the biggest AWS conference of the year.
+
+8
+00:00:16.358 --> 00:00:18.499
+There are lots of talks, workshops,
+
+9
+00:00:18.599 --> 00:00:20.620
+and, of course, plenty of cool announcements.
+
+10
+00:00:21.360 --> 00:00:23.081
+But you've probably heard me saying this before.
+
+11
+00:00:23.161 --> 00:00:25.062
+For me, re:Invent is not really about the
+
+12
+00:00:25.102 --> 00:00:27.224
+announcement, but it's mostly about the people.
+
+13
+00:00:27.704 --> 00:00:30.466
+And with around 60,000 people this year,
+
+14
+00:00:30.626 --> 00:00:33.167
+I had chances to meet and chat with so many
+
+15
+00:00:33.227 --> 00:00:33.908
+amazing people.
+
+16
+00:00:34.368 --> 00:00:36.789
+And one person in particular was Will Farrell.
+
+17
+00:00:37.470 --> 00:00:38.911
+Well, not that Will Farrell.
+
+18
+00:00:39.251 --> 00:00:41.532
+I'm talking about the maintainer of Middy.js,
+
+19
+00:00:41.953 --> 00:00:43.854
+the JavaScript and TypeScript middleware
+
+20
+00:00:43.874 --> 00:00:45.395
+framework for AWS Lambda.
+
+21
+00:00:46.175 --> 00:00:48.616
+I've actually been knowing Will for quite a few
+
+22
+00:00:48.636 --> 00:00:49.876
+years now, thanks to Middy.
+
+23
+00:00:50.156 --> 00:00:51.696
+We worked together online for years,
+
+24
+00:00:51.756 --> 00:00:53.817
+but we never actually met in person.
+
+25
+00:00:54.437 --> 00:00:56.577
+Well, finally, we got to meet in Las Vegas,
+
+26
+00:00:56.637 --> 00:00:57.918
+and it was an absolute blast.
+
+27
+00:00:58.398 --> 00:00:59.358
+And here is the good news.
+
+28
+00:00:59.618 --> 00:01:02.459
+This year, AWS set up an awesome podcast studio
+
+29
+00:01:02.499 --> 00:01:04.379
+for AWS heroes and community builders.
+
+30
+00:01:04.659 --> 00:01:06.700
+So we thought, why don't we just record an
+
+31
+00:01:06.760 --> 00:01:08.460
+episode of AWS Bites together?
+
+32
+00:01:08.880 --> 00:01:10.101
+And that's exactly what we did.
+
+33
+00:01:10.601 --> 00:01:12.261
+So you are about to learn quite a bit about
+
+34
+00:01:12.321 --> 00:01:15.422
+Middy, a project that's almost 10 years old at
+
+35
+00:01:15.462 --> 00:01:15.882
+this point.
+
+36
+00:01:16.543 --> 00:01:18.465
+how it all started, where it is today,
+
+37
+00:01:18.645 --> 00:01:19.546
+and what's coming next.
+
+38
+00:01:20.187 --> 00:01:22.550
+And you'll hear all of this directly from two of
+
+39
+00:01:22.590 --> 00:01:23.271
+its maintainers.
+
+40
+00:01:23.772 --> 00:01:26.395
+So this is Luciano, joined by our very special
+
+41
+00:01:26.435 --> 00:01:28.938
+guest, Will Farrell, for another episode of AWS
+
+42
+00:01:28.998 --> 00:01:29.279
+Bites.
+
+43
+00:01:36.957 --> 00:01:38.880
+So Will, welcome to the podcast.
+
+44
+00:01:39.040 --> 00:01:42.424
+Before we get into Middy, I think it's best if
+
+45
+00:01:42.545 --> 00:01:45.649
+we basically tell people a little bit about you.
+
+46
+00:01:45.769 --> 00:01:47.431
+So do you want to introduce yourself?
+
+47
+00:01:48.688 --> 00:01:51.030
+Yeah, my journey started when I was a kid.
+
+48
+00:01:51.291 --> 00:01:53.433
+You know, you go in the browser and you go
+
+49
+00:01:53.473 --> 00:01:55.635
+view source and it all started with that being
+
+50
+00:01:55.655 --> 00:01:58.517
+like, oh, I can just change this and create my
+
+51
+00:01:58.617 --> 00:01:59.158
+own website.
+
+52
+00:01:59.178 --> 00:02:00.379
+You can download and play with it.
+
+53
+00:02:00.399 --> 00:02:02.501
+It was that curiosity that a lot of us share
+
+54
+00:02:02.541 --> 00:02:05.103
+around engineering and building things and just
+
+55
+00:02:05.284 --> 00:02:05.984
+trying new things.
+
+56
+00:02:06.064 --> 00:02:08.086
+So I started building websites when I was 10.
+
+57
+00:02:09.167 --> 00:02:10.888
+And then as you build your skills,
+
+58
+00:02:10.928 --> 00:02:13.528
+you become more and more apt at building larger
+
+59
+00:02:13.568 --> 00:02:16.289
+and larger applications, evolved into getting
+
+60
+00:02:16.329 --> 00:02:19.850
+into AWS, which is first started using Amazon
+
+61
+00:02:19.870 --> 00:02:21.191
+Web Services S3.
+
+62
+00:02:22.171 --> 00:02:26.412
+Then Lambda came out and really, really sparked
+
+63
+00:02:26.472 --> 00:02:28.693
+my innovation on how I can like build in
+
+64
+00:02:28.733 --> 00:02:31.293
+different ways, but was more aligned with how I
+
+65
+00:02:31.333 --> 00:02:33.354
+like to build, starting with a proof of concept,
+
+66
+00:02:33.374 --> 00:02:35.475
+starting with least privilege, and scaling
+
+67
+00:02:35.515 --> 00:02:36.235
+things up from there.
+
+68
+00:02:37.665 --> 00:02:39.188
+and it's been a journey ever since.
+
+69
+00:02:40.491 --> 00:02:43.176
+So Luciano, where did the idea for Middy
+
+70
+00:02:43.517 --> 00:02:44.178
+originally come from?
+
+71
+00:02:45.260 --> 00:02:47.060
+Yeah, this is actually a topic we have already
+
+72
+00:02:47.120 --> 00:02:49.261
+been discussing about in a previous episode.
+
+73
+00:02:49.401 --> 00:02:51.081
+If you're curious, you'll find the link in the
+
+74
+00:02:51.141 --> 00:02:51.581
+show notes.
+
+75
+00:02:51.821 --> 00:02:53.262
+So I'm just going to give you a summary now.
+
+76
+00:02:53.282 --> 00:02:55.242
+I'm not going to bore you with the full story.
+
+77
+00:02:55.722 --> 00:02:57.677
+But basically, I was working, this was in 2016,
+
+78
+00:02:57.743 --> 00:02:59.763
+in a startup.
+
+79
+00:02:59.843 --> 00:03:01.583
+It was like a very small technical team,
+
+80
+00:03:01.643 --> 00:03:02.784
+but we had a lot of freedom.
+
+81
+00:03:03.424 --> 00:03:05.404
+We were focusing on building effectively an
+
+82
+00:03:05.444 --> 00:03:08.905
+energy trading product for the Irish and UK
+
+83
+00:03:08.945 --> 00:03:09.325
+market.
+
+84
+00:03:10.145 --> 00:03:13.107
+And because, yeah, when you give a team too much
+
+85
+00:03:13.167 --> 00:03:14.728
+freedom, they're basically going to try the
+
+86
+00:03:14.788 --> 00:03:16.349
+newest shiny toys.
+
+87
+00:03:16.469 --> 00:03:17.730
+In that case for us was, oh,
+
+88
+00:03:17.970 --> 00:03:20.232
+there is this new thing called AWS Lambda.
+
+89
+00:03:20.552 --> 00:03:21.312
+Sounds very cool.
+
+90
+00:03:21.392 --> 00:03:23.013
+We should probably try and build everything on
+
+91
+00:03:23.073 --> 00:03:23.173
+it.
+
+92
+00:03:23.894 --> 00:03:25.495
+Which, I don't know, in retrospect,
+
+93
+00:03:25.575 --> 00:03:27.316
+I don't know if it was a great idea.
+
+94
+00:03:27.336 --> 00:03:28.597
+Definitely we had a lot of fun.
+
+95
+00:03:29.277 --> 00:03:31.158
+But with everything that is still new,
+
+96
+00:03:31.218 --> 00:03:32.699
+there are lots of sharp edges.
+
+97
+00:03:32.959 --> 00:03:36.001
+And of course, we did find lots of things that
+
+98
+00:03:36.421 --> 00:03:38.143
+we didn't understand, we didn't have to learn,
+
+99
+00:03:38.263 --> 00:03:39.483
+features that were missing.
+
+100
+00:03:39.964 --> 00:03:41.705
+And one of the things that we were struggling
+
+101
+00:03:41.745 --> 00:03:44.807
+with is that the promise of Lambda is great.
+
+102
+00:03:44.887 --> 00:03:47.008
+It's like you just write your logic in a
+
+103
+00:03:47.048 --> 00:03:47.508
+function.
+
+104
+00:03:47.548 --> 00:03:49.650
+You have very clear input, very clear output.
+
+105
+00:03:50.130 --> 00:03:51.891
+You put all your business logic inside.
+
+106
+00:03:52.591 --> 00:03:54.533
+And then in reality, what happens is that
+
+107
+00:03:55.233 --> 00:03:57.054
+It's not just the business logic, but you have
+
+108
+00:03:57.074 --> 00:03:59.155
+to put a lot of additional stuff around it.
+
+109
+00:03:59.175 --> 00:04:01.717
+You need to do input validation, you need to
+
+110
+00:04:01.737 --> 00:04:03.478
+standardize your output, and you want to make
+
+111
+00:04:03.498 --> 00:04:04.618
+sure it's structured correctly.
+
+112
+00:04:04.678 --> 00:04:06.299
+If you're doing authentication and
+
+113
+00:04:06.379 --> 00:04:08.100
+authorization, sometimes you do it within
+
+114
+00:04:08.180 --> 00:04:08.661
+Lambdas.
+
+115
+00:04:09.181 --> 00:04:12.062
+So you have all this extra code that comes in
+
+116
+00:04:12.423 --> 00:04:14.324
+and somehow is cluttering everything.
+
+117
+00:04:14.364 --> 00:04:16.645
+And it's not just that pure business logic,
+
+118
+00:04:16.725 --> 00:04:19.166
+which we thought was the promise and the beauty
+
+119
+00:04:19.306 --> 00:04:19.767
+of Lambda.
+
+120
+00:04:20.367 --> 00:04:22.450
+So Middy started from there, from that pain
+
+121
+00:04:22.510 --> 00:04:26.114
+point, and we realized, what can we do?
+
+122
+00:04:26.975 --> 00:04:29.298
+What are we doing in other systems that don't
+
+123
+00:04:29.338 --> 00:04:30.520
+really have the same constraints?
+
+124
+00:04:30.900 --> 00:04:32.722
+And then we realized that, for example,
+
+125
+00:04:32.762 --> 00:04:34.164
+in Node.js, Express is...
+
+126
+00:04:36.587 --> 00:04:38.329
+at least at the time, was the main web
+
+127
+00:04:38.389 --> 00:04:38.870
+framework.
+
+128
+00:04:39.290 --> 00:04:42.153
+And in Express, you can basically use a concept
+
+129
+00:04:42.273 --> 00:04:45.296
+called middlewares that allows you to keep your
+
+130
+00:04:45.416 --> 00:04:48.259
+core logic as pure as possible and then attach
+
+131
+00:04:48.440 --> 00:04:51.583
+all these additional things around it and write
+
+132
+00:04:51.623 --> 00:04:53.865
+them in such a way that they are just composable
+
+133
+00:04:54.125 --> 00:04:55.106
+things that you can just
+
+134
+00:04:55.747 --> 00:04:56.807
+put it there when you need them,
+
+135
+00:04:56.927 --> 00:04:59.408
+configure them, and they are easy to test and
+
+136
+00:04:59.428 --> 00:05:00.448
+reuse when needed.
+
+137
+00:05:00.809 --> 00:05:03.289
+So your business logic remains pure and easy to
+
+138
+00:05:03.329 --> 00:05:04.130
+understand and evolve.
+
+139
+00:05:04.570 --> 00:05:05.950
+Everything else is just something that you
+
+140
+00:05:05.990 --> 00:05:08.571
+attach, but the code lives somewhere else.
+
+141
+00:05:09.251 --> 00:05:10.772
+So this is kind of the idea that we wanted
+
+142
+00:05:10.792 --> 00:05:12.872
+to steal and figure out, how do we bring it
+
+143
+00:05:12.912 --> 00:05:13.452
+to Lambda?
+
+144
+00:05:13.633 --> 00:05:16.954
+And we built our own little middleware framework
+
+145
+00:05:17.014 --> 00:05:19.474
+that was focused on Lambda and very specific to
+
+146
+00:05:19.514 --> 00:05:20.115
+Lambda only.
+
+147
+00:05:20.895 --> 00:05:21.015
+And
+
+148
+00:05:21.955 --> 00:05:23.916
+Eventually, this company didn't really work out.
+
+149
+00:05:23.936 --> 00:05:25.577
+So after one year, they shut it down.
+
+150
+00:05:26.098 --> 00:05:28.459
+And then I was able to take that project that
+
+151
+00:05:28.879 --> 00:05:30.921
+I thought it was still really valuable,
+
+152
+00:05:31.801 --> 00:05:32.942
+also for the entire community.
+
+153
+00:05:32.962 --> 00:05:35.083
+And I wanted to keep using that idea in other
+
+154
+00:05:35.123 --> 00:05:35.544
+projects.
+
+155
+00:05:36.044 --> 00:05:38.105
+And that's where Middy came out in the open
+
+156
+00:05:38.145 --> 00:05:38.465
+source.
+
+157
+00:05:38.626 --> 00:05:40.146
+And then it started to get a little bit of
+
+158
+00:05:40.207 --> 00:05:40.607
+adoption.
+
+159
+00:05:41.982 --> 00:05:43.764
+So that's kind of the story.
+
+160
+00:05:43.784 --> 00:05:47.509
+I don't know if it sounds interesting to you or
+
+161
+00:05:47.569 --> 00:05:49.130
+if you have additional questions.
+
+162
+00:05:49.771 --> 00:05:50.412
+Yeah.
+
+163
+00:05:50.632 --> 00:05:53.275
+So why did you decide to open source it in
+
+164
+00:05:53.315 --> 00:05:53.536
+the end?
+
+165
+00:05:53.556 --> 00:05:56.299
+You kind of briefly mentioned about you just
+
+166
+00:05:56.319 --> 00:05:57.741
+wanted to reuse it on another project.
+
+167
+00:05:57.801 --> 00:05:58.702
+Is it a little bit more there?
+
+168
+00:06:00.105 --> 00:06:02.867
+Yeah, again, it's like one of those things that
+
+169
+00:06:04.027 --> 00:06:06.068
+when you're working on a new ecosystem and you
+
+170
+00:06:06.088 --> 00:06:07.569
+realize that there is a pain point,
+
+171
+00:06:08.330 --> 00:06:11.331
+it's easy to think that everyone else using that
+
+172
+00:06:12.012 --> 00:06:13.953
+same ecosystem is going to have the same pain
+
+173
+00:06:13.993 --> 00:06:14.253
+point.
+
+174
+00:06:14.293 --> 00:06:16.654
+So I think it all started from there,
+
+175
+00:06:16.694 --> 00:06:20.016
+from the realization of, OK, I think we built in
+
+176
+00:06:20.056 --> 00:06:22.778
+this team something that for us had a lot of
+
+177
+00:06:22.858 --> 00:06:25.019
+value and helped us to simplify a lot of our
+
+178
+00:06:25.079 --> 00:06:26.420
+code and make it more maintainable.
+
+179
+00:06:27.638 --> 00:06:30.600
+Why shouldn't we make that open and allow other
+
+180
+00:06:30.640 --> 00:06:33.102
+people to also solve the problem in the same way
+
+181
+00:06:33.242 --> 00:06:34.343
+if it works for them?
+
+182
+00:06:34.403 --> 00:06:36.124
+So that was the main motivation.
+
+183
+00:06:36.745 --> 00:06:38.846
+And honestly, I never really had huge
+
+184
+00:06:39.086 --> 00:06:40.367
+expectations of any sort.
+
+185
+00:06:40.427 --> 00:06:42.749
+I think I generally tend to open source by
+
+186
+00:06:42.789 --> 00:06:43.209
+default.
+
+187
+00:06:43.470 --> 00:06:44.650
+Like if you go to my GitHub,
+
+188
+00:06:44.690 --> 00:06:46.632
+there are literally hundreds of repositories.
+
+189
+00:06:47.312 --> 00:06:49.974
+Probably 99% of them are not even maintaining
+
+190
+00:06:50.014 --> 00:06:50.294
+anymore.
+
+191
+00:06:51.175 --> 00:06:53.456
+But in this case, I think I was convinced that
+
+192
+00:06:53.496 --> 00:06:55.518
+there was something a little bit more special.
+
+193
+00:06:55.558 --> 00:06:57.919
+So one more reason to open source it.
+
+194
+00:06:59.380 --> 00:07:01.361
+Middy turns 10 next year.
+
+195
+00:07:01.541 --> 00:07:03.683
+Did you ever imagine Middy would still be around
+
+196
+00:07:03.723 --> 00:07:03.943
+today?
+
+197
+00:07:05.169 --> 00:07:07.572
+To be honest, no, again, I wasn't really making
+
+198
+00:07:08.173 --> 00:07:09.314
+any plan for it.
+
+199
+00:07:09.514 --> 00:07:13.840
+So it's exciting to see that it is recognized
+
+200
+00:07:13.900 --> 00:07:16.603
+and it is used by big names and it is
+
+201
+00:07:16.643 --> 00:07:19.647
+still a very well adopted and successful product
+
+202
+00:07:19.687 --> 00:07:21.249
+after so long.
+
+203
+00:07:22.110 --> 00:07:25.936
+Yeah, I think most of the credit should go to
+
+204
+00:07:25.996 --> 00:07:27.879
+you and we'll get to talk about the details.
+
+205
+00:07:28.800 --> 00:07:31.944
+So I think before we really get into the
+
+206
+00:07:31.985 --> 00:07:34.468
+details, maybe do you want to share how did you
+
+207
+00:07:34.588 --> 00:07:36.571
+get to know about Middy and how did you get
+
+208
+00:07:36.631 --> 00:07:37.012
+involved?
+
+209
+00:07:37.993 --> 00:07:39.454
+Back at that time, I was working at a
+
+210
+00:07:39.514 --> 00:07:41.775
+non-profit, working on a project called
+
+211
+00:07:41.815 --> 00:07:44.517
+DataStream.org, which is an open-access data
+
+212
+00:07:44.577 --> 00:07:46.938
+repository for all of Canada's water quality
+
+213
+00:07:46.978 --> 00:07:47.299
+data.
+
+214
+00:07:48.299 --> 00:07:50.981
+And we were currently using Elastic Beanstalk,
+
+215
+00:07:51.821 --> 00:07:53.362
+and it was serving our needs just fine.
+
+216
+00:07:53.662 --> 00:07:56.764
+And I just joined full-time, and our costs were
+
+217
+00:07:56.784 --> 00:07:58.205
+a little higher than expected.
+
+218
+00:07:58.385 --> 00:08:00.126
+And when you're running a data repository,
+
+219
+00:08:00.146 --> 00:08:02.247
+you want that operating cost to be as low as
+
+220
+00:08:02.287 --> 00:08:02.708
+possible.
+
+221
+00:08:03.668 --> 00:08:05.509
+And I was looking around for solutions.
+
+222
+00:08:06.010 --> 00:08:07.771
+Lambda, as you were mentioning, was new at the
+
+223
+00:08:07.831 --> 00:08:08.251
+time.
+
+224
+00:08:08.271 --> 00:08:11.073
+And like most engineers, you're like,
+
+225
+00:08:11.113 --> 00:08:13.274
+hey, instead, before I build, let me check to
+
+226
+00:08:13.314 --> 00:08:14.214
+see what's out there.
+
+227
+00:08:14.615 --> 00:08:15.415
+What can we use?
+
+228
+00:08:15.475 --> 00:08:17.356
+What can inspire ideas?
+
+229
+00:08:17.416 --> 00:08:19.017
+And so we're not reinventing the wheel.
+
+230
+00:08:19.978 --> 00:08:21.178
+And came across Middy.
+
+231
+00:08:21.279 --> 00:08:23.320
+It was still in an alpha stage,
+
+232
+00:08:24.220 --> 00:08:26.161
+but really liked how things were structured.
+
+233
+00:08:26.241 --> 00:08:27.262
+It was well thought out.
+
+234
+00:08:27.282 --> 00:08:28.203
+It was clean.
+
+235
+00:08:28.223 --> 00:08:28.263
+So
+
+236
+00:08:32.123 --> 00:08:33.844
+Before we could even use it in production,
+
+237
+00:08:33.904 --> 00:08:36.346
+we wanted to make sure that it was a full
+
+238
+00:08:36.386 --> 00:08:36.786
+release.
+
+239
+00:08:37.226 --> 00:08:38.707
+So that's when I started getting involved,
+
+240
+00:08:40.249 --> 00:08:42.210
+pushing pull requests for missing features and
+
+241
+00:08:42.230 --> 00:08:45.632
+make it more fully fledged and more feature
+
+242
+00:08:45.672 --> 00:08:46.113
+complete.
+
+243
+00:08:47.133 --> 00:08:49.355
+And then from there is like just reaching out
+
+244
+00:08:49.375 --> 00:08:51.076
+being like, hey, can we like release this like
+
+245
+00:08:51.136 --> 00:08:51.957
+V1, V1?
+
+246
+00:08:52.317 --> 00:08:53.138
+Like, when's that happening?
+
+247
+00:08:53.198 --> 00:08:53.858
+How can I help?
+
+248
+00:08:54.439 --> 00:08:56.040
+And it just kind of started from there.
+
+249
+00:08:57.121 --> 00:08:59.563
+So yeah, at that point, how did you actively get
+
+250
+00:08:59.643 --> 00:09:01.284
+involved with the project?
+
+251
+00:09:03.806 --> 00:09:05.848
+It was all about how do we get to that
+
+252
+00:09:06.508 --> 00:09:07.329
+stable release.
+
+253
+00:09:07.609 --> 00:09:10.792
+So submitting pull requests, following up and
+
+254
+00:09:10.832 --> 00:09:13.794
+reaching out on like, how can I help and how
+
+255
+00:09:13.834 --> 00:09:16.296
+can others help to really get involved to move
+
+256
+00:09:16.316 --> 00:09:17.437
+this across the finish line.
+
+257
+00:09:18.097 --> 00:09:20.079
+And I was super happy that we were able
+
+258
+00:09:21.229 --> 00:09:23.271
+the Middy team and all the contributors were
+
+259
+00:09:23.351 --> 00:09:26.514
+able to finally mint a version one release in
+
+260
+00:09:26.614 --> 00:09:28.355
+April of 2020, I believe.
+
+261
+00:09:29.436 --> 00:09:33.600
+Yeah, and I think having you and other people
+
+262
+00:09:33.640 --> 00:09:35.902
+that use Middy putting a little bit of pressure
+
+263
+00:09:35.962 --> 00:09:37.943
+for a version one being released, I think it was
+
+264
+00:09:38.003 --> 00:09:40.706
+very good that we were able to effectively do
+
+265
+00:09:40.746 --> 00:09:42.167
+that in April of 2020.
+
+266
+00:09:42.728 --> 00:09:45.730
+There is actually a link that I can share from
+
+267
+00:09:45.770 --> 00:09:48.472
+my blog that was kind of a release notes and
+
+268
+00:09:49.173 --> 00:09:51.839
+various thoughts around the v1 so if you're
+
+269
+00:09:51.899 --> 00:09:53.542
+curious you'll find the link at the show notes
+
+270
+00:09:54.404 --> 00:09:56.609
+and i the reason why i mentioned that is because
+
+271
+00:09:56.649 --> 00:09:59.074
+i admit i was a little bit stressed out by
+
+272
+00:10:00.419 --> 00:10:03.441
+effectively trying to keep up with more
+
+273
+00:10:03.521 --> 00:10:05.643
+increased adoption, more conversations in the
+
+274
+00:10:05.663 --> 00:10:08.225
+repositories, more issues and things to fix
+
+275
+00:10:08.865 --> 00:10:11.087
+while I was not working on that company anymore
+
+276
+00:10:11.127 --> 00:10:13.408
+that kind of justified the existence of Middy for
+
+277
+00:10:13.448 --> 00:10:13.608
+me.
+
+278
+00:10:14.229 --> 00:10:15.890
+And in the new company I was working for,
+
+279
+00:10:16.330 --> 00:10:17.891
+we didn't really use too much Lambda.
+
+280
+00:10:17.911 --> 00:10:19.953
+We were not even using too much JavaScript.
+
+281
+00:10:20.473 --> 00:10:23.174
+So I was effectively living in those two worlds
+
+282
+00:10:23.254 --> 00:10:25.835
+where in the evening I was back into Middy and
+
+283
+00:10:25.935 --> 00:10:28.996
+Lambda and JavaScript trying to keep up while
+
+284
+00:10:29.036 --> 00:10:30.717
+during the day I was doing something entirely
+
+285
+00:10:30.737 --> 00:10:31.137
+different.
+
+286
+00:10:31.537 --> 00:10:33.577
+So, yeah, I was definitely a little bit burned
+
+287
+00:10:33.658 --> 00:10:34.218
+out by that.
+
+288
+00:10:34.938 --> 00:10:38.679
+And I realized, OK, we barely managed to get to
+
+289
+00:10:38.699 --> 00:10:38.719
+V1.
+
+290
+00:10:38.799 --> 00:10:40.620
+This is not going to be sustainable long term.
+
+291
+00:10:41.080 --> 00:10:43.721
+So how do I pass the torch to somebody else
+
+292
+00:10:44.101 --> 00:10:47.742
+so that this project can basically outlive my
+
+293
+00:10:47.782 --> 00:10:50.542
+time and my focus that I wasn't really having in
+
+294
+00:10:50.582 --> 00:10:51.463
+that moment in time?
+
+295
+00:10:52.003 --> 00:10:53.863
+And I think, Will, that's where you come in,
+
+296
+00:10:53.923 --> 00:10:54.143
+right?
+
+297
+00:10:54.964 --> 00:10:55.944
+Yeah.
+
+298
+00:10:56.904 --> 00:10:58.884
+You reached out to the community and you're
+
+299
+00:10:58.904 --> 00:11:01.765
+like, hey, I'm looking to bring on new
+
+300
+00:11:01.785 --> 00:11:03.946
+contributors and hand over the lead maintainer
+
+301
+00:11:04.006 --> 00:11:04.306
+role.
+
+302
+00:11:05.626 --> 00:11:09.028
+And I already had a long history of working on
+
+303
+00:11:09.128 --> 00:11:12.309
+other large open source projects.
+
+304
+00:11:12.769 --> 00:11:14.610
+I really enjoyed working on Middy itself.
+
+305
+00:11:15.050 --> 00:11:16.631
+As I mentioned that code was clean,
+
+306
+00:11:16.691 --> 00:11:18.832
+it followed a lot of values that I share around
+
+307
+00:11:19.212 --> 00:11:20.773
+approaches to developing code.
+
+308
+00:11:21.573 --> 00:11:23.534
+And it was a critical piece to DataStream,
+
+309
+00:11:23.594 --> 00:11:25.655
+so I wanted to make sure that we didn't have
+
+310
+00:11:25.675 --> 00:11:27.196
+to migrate off to something else or build
+
+311
+00:11:27.236 --> 00:11:29.056
+something internally or fork completely.
+
+312
+00:11:29.076 --> 00:11:31.758
+So it seemed like a no-brainer on my end and
+
+313
+00:11:31.818 --> 00:11:32.298
+it just kept
+
+314
+00:11:32.998 --> 00:11:35.039
+It just kept evolving and going from there.
+
+315
+00:11:38.701 --> 00:11:41.562
+How does it feel to step back and let someone
+
+316
+00:11:41.602 --> 00:11:43.863
+else take over such a large project?
+
+317
+00:11:45.604 --> 00:11:46.806
+Yeah, it's interesting.
+
+318
+00:11:46.826 --> 00:11:50.550
+It's a little bit of a mixed feelings kind of
+
+319
+00:11:50.630 --> 00:11:53.935
+bug because on one side I was feeling it as
+
+320
+00:11:53.995 --> 00:11:56.017
+a personal failure because I felt like,
+
+321
+00:11:56.097 --> 00:11:58.520
+okay, this is one open source project that is
+
+322
+00:11:58.540 --> 00:12:00.222
+going to start to grow legs.
+
+323
+00:12:00.242 --> 00:12:02.405
+There is adoption and people are happy to
+
+324
+00:12:02.886 --> 00:12:04.327
+contribute and
+
+325
+00:12:04.848 --> 00:12:05.969
+If you have done any open source,
+
+326
+00:12:06.009 --> 00:12:07.770
+you know that this is kind of the exception.
+
+327
+00:12:07.830 --> 00:12:09.692
+Like most of the open source project,
+
+328
+00:12:09.832 --> 00:12:12.034
+they just remain there and nobody really cares
+
+329
+00:12:12.074 --> 00:12:12.434
+too much.
+
+330
+00:12:13.075 --> 00:12:15.557
+So I felt like, OK, I built something that has
+
+331
+00:12:15.637 --> 00:12:18.219
+value, but at the same time, I don't really have
+
+332
+00:12:18.839 --> 00:12:21.802
+right now the energy and the focus to kind of
+
+333
+00:12:21.822 --> 00:12:22.722
+help it grow more.
+
+334
+00:12:22.842 --> 00:12:25.404
+So I was in kind of this bittersweet feeling
+
+335
+00:12:25.444 --> 00:12:28.067
+where happy on one side, but disappointed with
+
+336
+00:12:28.107 --> 00:12:29.127
+myself on the other side.
+
+337
+00:12:30.188 --> 00:12:33.832
+And yeah, in retrospect, though, I realized that
+
+338
+00:12:34.252 --> 00:12:36.715
+trying to pass the torch was the best move I
+
+339
+00:12:36.735 --> 00:12:38.276
+could possibly do at that moment, because
+
+340
+00:12:38.336 --> 00:12:40.939
+continuing myself would have just stressed out
+
+341
+00:12:41.019 --> 00:12:43.261
+me more and the project itself, I think,
+
+342
+00:12:43.301 --> 00:12:45.323
+eventually wouldn't have been successful.
+
+343
+00:12:45.403 --> 00:12:47.845
+So I think at some point you need to let
+
+344
+00:12:47.885 --> 00:12:50.408
+go your darlings and actually realize that just
+
+345
+00:12:50.628 --> 00:12:51.108
+giving it
+
+346
+00:12:51.869 --> 00:12:53.490
+giving it to other people, they can probably do
+
+347
+00:12:53.530 --> 00:12:55.891
+a much better job than I would have done myself.
+
+348
+00:12:56.611 --> 00:12:59.633
+And definitely extremely happy retrospect of how
+
+349
+00:12:59.673 --> 00:13:00.433
+things turned out.
+
+350
+00:13:00.813 --> 00:13:03.054
+Extremely happy with the work you did and the
+
+351
+00:13:03.074 --> 00:13:05.175
+rest of the community has been doing for so
+
+352
+00:13:05.215 --> 00:13:05.475
+long.
+
+353
+00:13:06.156 --> 00:13:08.857
+So I think that that says a lot for open
+
+354
+00:13:08.877 --> 00:13:11.398
+source projects in general and how they should
+
+355
+00:13:11.438 --> 00:13:13.399
+be more of a collaborative effort,
+
+356
+00:13:13.419 --> 00:13:15.440
+how they should be more of a community project.
+
+357
+00:13:16.020 --> 00:13:18.981
+And they should never be like one person kind of
+
+358
+00:13:19.041 --> 00:13:21.262
+activity because of course everyone has their
+
+359
+00:13:21.302 --> 00:13:22.142
+own personal lives.
+
+360
+00:13:22.242 --> 00:13:24.283
+Everyone has ups and downs.
+
+361
+00:13:24.463 --> 00:13:26.983
+And if something is actually useful and used by
+
+362
+00:13:27.023 --> 00:13:30.344
+many people, you want that something to live its
+
+363
+00:13:30.444 --> 00:13:32.845
+own life and not be dependent by one person
+
+364
+00:13:32.865 --> 00:13:33.085
+needs.
+
+365
+00:13:33.806 --> 00:13:35.866
+So that's definitely something I learned and I
+
+366
+00:13:35.926 --> 00:13:37.607
+was really happy how things turned out
+
+367
+00:13:37.847 --> 00:13:38.347
+eventually.
+
+368
+00:13:39.810 --> 00:13:42.112
+Let's change topic a little bit, because we
+
+369
+00:13:42.472 --> 00:13:45.855
+spoke so long about the past of Middy,
+
+370
+00:13:45.895 --> 00:13:47.816
+how it came to be and how you joined the
+
+371
+00:13:47.856 --> 00:13:48.377
+project.
+
+372
+00:13:49.158 --> 00:13:55.002
+Now I would say, if somebody basically used
+
+373
+00:13:55.042 --> 00:13:57.024
+Middy at the very beginning, maybe even before
+
+374
+00:13:57.164 --> 00:14:00.647
+version 1.0, and then they never use it again
+
+375
+00:14:00.707 --> 00:14:03.389
+and then just come back now, what's going to
+
+376
+00:14:03.429 --> 00:14:04.049
+surprise them?
+
+377
+00:14:04.109 --> 00:14:06.751
+What do you think is new that has been changing
+
+378
+00:14:07.112 --> 00:14:08.533
+since you joined the project?
+
+379
+00:14:10.301 --> 00:14:11.862
+One of the first things I did is I wrote
+
+380
+00:14:11.902 --> 00:14:15.423
+down a multi-year plan on what were the features
+
+381
+00:14:15.463 --> 00:14:18.023
+that I wanted to have, so it was more aligned
+
+382
+00:14:18.063 --> 00:14:21.264
+with native Node.js, but also adding in some of
+
+383
+00:14:21.324 --> 00:14:23.965
+the features that AWS was releasing at the time
+
+384
+00:14:24.145 --> 00:14:27.666
+for Lambda, and kind of started our focus more
+
+385
+00:14:27.706 --> 00:14:31.547
+towards how do we maintain this in a way while
+
+386
+00:14:31.567 --> 00:14:32.727
+giving developers the
+
+387
+00:14:33.960 --> 00:14:36.242
+patterns that they're used to while still
+
+388
+00:14:36.302 --> 00:14:37.983
+allowing a certain level of backwards
+
+389
+00:14:38.003 --> 00:14:38.683
+compatibility.
+
+390
+00:14:38.763 --> 00:14:41.065
+So one of the big ones was adding in TypeScript
+
+391
+00:14:41.085 --> 00:14:44.928
+support, adding in modern ESM support,
+
+392
+00:14:45.028 --> 00:14:46.429
+making things async.
+
+393
+00:14:47.369 --> 00:14:50.792
+This was five years before AWS deprecated or
+
+394
+00:14:50.812 --> 00:14:52.633
+started adding in async.
+
+395
+00:14:53.414 --> 00:14:55.817
+And only recently they started deprecating the
+
+396
+00:14:55.857 --> 00:14:56.778
+callback feature.
+
+397
+00:14:57.239 --> 00:14:58.701
+So we were definitely a leader there.
+
+398
+00:14:58.721 --> 00:15:01.665
+We've since added in HTTP routing and
+
+399
+00:15:01.705 --> 00:15:04.970
+authentication, better batch processing,
+
+400
+00:15:05.050 --> 00:15:08.594
+response streaming, and most recently from last
+
+401
+00:15:08.615 --> 00:15:10.257
+re:Invent, durable function support.
+
+402
+00:15:10.697 --> 00:15:12.879
+simplifying that just a little bit and making
+
+403
+00:15:12.919 --> 00:15:15.240
+that easier to use so you can reuse the exact
+
+404
+00:15:15.280 --> 00:15:16.942
+same middleware as you use in other cases,
+
+405
+00:15:17.262 --> 00:15:18.883
+but now with durable functions.
+
+406
+00:15:19.884 --> 00:15:22.886
+And we now support, as far as I'm aware,
+
+407
+00:15:23.146 --> 00:15:27.789
+every single AWS event that can trigger Lambda
+
+408
+00:15:28.189 --> 00:15:30.531
+is supported within Middy, and all the different
+
+409
+00:15:30.551 --> 00:15:32.993
+patterns are documented within our docs at
+
+410
+00:15:33.133 --> 00:15:33.653
+middy.js.org.
+
+411
+00:15:35.615 --> 00:15:36.516
+That's great, yeah.
+
+412
+00:15:36.936 --> 00:15:38.397
+What do you think are actually the most
+
+413
+00:15:38.577 --> 00:15:41.180
+interesting ways people are using Middy today?
+
+414
+00:15:42.160 --> 00:15:45.323
+Even though it started as, as you were saying,
+
+415
+00:15:45.343 --> 00:15:47.805
+an inspiration from the HTTP server,
+
+416
+00:15:48.205 --> 00:15:52.549
+it really started as taking an event-agnostic
+
+417
+00:15:52.609 --> 00:15:53.089
+approach.
+
+418
+00:15:53.570 --> 00:15:55.772
+And because we built it out of this kind of
+
+419
+00:15:55.812 --> 00:15:59.054
+a pattern where the core is as lean as possible,
+
+420
+00:15:59.595 --> 00:16:01.556
+and we just started adding in building blocks,
+
+421
+00:16:02.838 --> 00:16:05.620
+We were able to support not only single purpose
+
+422
+00:16:05.660 --> 00:16:07.903
+Lambdas, but also monolithic ones with multiple
+
+423
+00:16:07.943 --> 00:16:08.263
+routes.
+
+424
+00:16:08.924 --> 00:16:11.226
+And we took approach of kind of like bring your
+
+425
+00:16:11.266 --> 00:16:13.408
+own Lego pieces, but here's a few,
+
+426
+00:16:13.568 --> 00:16:15.410
+here's a whole collection of pieces that you can
+
+427
+00:16:15.510 --> 00:16:16.211
+take out of the box.
+
+428
+00:16:17.792 --> 00:16:20.014
+There's a few examples of unique patterns that
+
+429
+00:16:20.034 --> 00:16:23.897
+kind of evolved, that kind of showed up that may
+
+430
+00:16:23.937 --> 00:16:24.497
+be unique.
+
+431
+00:16:25.037 --> 00:16:26.458
+One of them was actually one we used at
+
+432
+00:16:26.518 --> 00:16:27.239
+DataStream.
+
+433
+00:16:27.339 --> 00:16:31.402
+So we had a queue that triggered a step
+
+434
+00:16:31.422 --> 00:16:33.323
+function, but within that step function,
+
+435
+00:16:33.343 --> 00:16:35.024
+we were processing CSV files.
+
+436
+00:16:35.085 --> 00:16:37.566
+And we're like, ah, when you trigger an ECS
+
+437
+00:16:37.606 --> 00:16:40.348
+task, it has like this 30-second cold start.
+
+438
+00:16:40.789 --> 00:16:42.330
+And there's no way to get around this.
+
+439
+00:16:42.370 --> 00:16:43.991
+So we're like, well, that's too long.
+
+440
+00:16:44.051 --> 00:16:44.891
+We need something better.
+
+441
+00:16:44.992 --> 00:16:46.453
+So we created this little pattern where
+
+442
+00:16:47.294 --> 00:16:50.201
+If the CSV file metadata had like less than
+
+443
+00:16:50.254 --> 00:16:51.244
+200,000 rows, we would then...
+
+444
+00:16:55.035 --> 00:16:57.536
+We would then trigger the Lambda function to
+
+445
+00:16:57.576 --> 00:17:00.617
+process it and then fail over to the Fargate
+
+446
+00:17:00.637 --> 00:17:02.718
+task if it failed for whatever reason.
+
+447
+00:17:03.278 --> 00:17:04.819
+But if it was more, it would go straight to
+
+448
+00:17:04.839 --> 00:17:05.579
+the Fargate task.
+
+449
+00:17:05.639 --> 00:17:09.380
+And this allowed us to process quickly to have
+
+450
+00:17:09.400 --> 00:17:12.241
+that user feedback be more amenable.
+
+451
+00:17:13.242 --> 00:17:15.402
+But it also gave us more resiliency where now we
+
+452
+00:17:15.422 --> 00:17:17.803
+could do like a two-hour hack to get a two-hour
+
+453
+00:17:17.863 --> 00:17:18.704
+Lambda basically.
+
+454
+00:17:19.024 --> 00:17:20.764
+And we could use the same code in the Lambda
+
+455
+00:17:20.784 --> 00:17:21.625
+but also in the ECS.
+
+456
+00:17:23.103 --> 00:17:25.725
+And that kind of eventually led to some of our
+
+457
+00:17:25.865 --> 00:17:30.649
+ECS prefixed Middy runners that you can use to
+
+458
+00:17:30.689 --> 00:17:33.291
+just wrap around your existing Middy handler and
+
+459
+00:17:33.331 --> 00:17:36.133
+then use those in like ECS or even a web
+
+460
+00:17:36.173 --> 00:17:39.656
+function today to unlock new capabilities and
+
+461
+00:17:39.696 --> 00:17:41.358
+streamline that migration path.
+
+462
+00:17:42.438 --> 00:17:45.079
+Another community-based example would be one of
+
+463
+00:17:45.099 --> 00:17:46.939
+the community members submitted an MCP
+
+464
+00:17:46.959 --> 00:17:48.360
+middleware.
+
+465
+00:17:48.380 --> 00:17:51.681
+And this was long before the MCP native service
+
+466
+00:17:51.741 --> 00:17:53.861
+existed, right when the hype was starting to
+
+467
+00:17:53.901 --> 00:17:54.241
+build.
+
+468
+00:17:54.802 --> 00:17:56.862
+And I think that's a great way that members of
+
+469
+00:17:56.882 --> 00:17:59.723
+the community can just come up with new ways and
+
+470
+00:17:59.763 --> 00:18:01.183
+new ideas on how to use Lambda.
+
+471
+00:18:01.944 --> 00:18:04.344
+And we're here to help support those and share
+
+472
+00:18:04.384 --> 00:18:06.385
+those so the whole community can benefit from
+
+473
+00:18:06.425 --> 00:18:06.545
+them.
+
+474
+00:18:07.935 --> 00:18:09.576
+Yeah, I think you mentioned a couple of use
+
+475
+00:18:09.636 --> 00:18:13.037
+cases that are really good in my opinion,
+
+476
+00:18:13.077 --> 00:18:15.357
+but maybe we don't do a great job at advertising
+
+477
+00:18:15.397 --> 00:18:15.597
+them.
+
+478
+00:18:15.758 --> 00:18:18.638
+So hopefully you'll take away some of this from
+
+479
+00:18:18.678 --> 00:18:19.279
+this episode.
+
+480
+00:18:19.819 --> 00:18:21.899
+But yeah, I really like that ECS example and
+
+481
+00:18:21.960 --> 00:18:26.061
+being able to use Middy as a way to standardize
+
+482
+00:18:26.181 --> 00:18:29.042
+your API and then be able to move your code
+
+483
+00:18:29.162 --> 00:18:31.222
+from one runtime to the other with basically
+
+484
+00:18:31.263 --> 00:18:32.003
+minimal effort.
+
+485
+00:18:32.443 --> 00:18:35.224
+I think this is a pretty powerful design
+
+486
+00:18:37.145 --> 00:18:38.567
+that we should stress more.
+
+487
+00:18:38.587 --> 00:18:39.968
+I think that not many people are taking
+
+488
+00:18:40.048 --> 00:18:40.829
+advantage of that.
+
+489
+00:18:41.009 --> 00:18:43.392
+And maybe because we are not showcasing it
+
+490
+00:18:43.432 --> 00:18:43.652
+enough.
+
+491
+00:18:44.213 --> 00:18:46.795
+It's key when you're trying to mitigate risk in
+
+492
+00:18:46.815 --> 00:18:48.938
+your infrastructure and just gives you more
+
+493
+00:18:49.118 --> 00:18:53.082
+options and buys you time in however your
+
+494
+00:18:53.102 --> 00:18:53.803
+business is running.
+
+495
+00:18:54.390 --> 00:18:54.971
+Absolutely.
+
+496
+00:18:55.031 --> 00:18:57.412
+And by the way, this kind of leads us nicely
+
+497
+00:18:57.472 --> 00:19:00.154
+to the next question, which is, how do you
+
+498
+00:19:00.194 --> 00:19:02.156
+decide whether something belongs in Middy or
+
+499
+00:19:02.236 --> 00:19:02.436
+not?
+
+500
+00:19:02.516 --> 00:19:03.737
+Like, do you get, I don't know,
+
+501
+00:19:03.777 --> 00:19:05.818
+some kind of feature request or a conversation
+
+502
+00:19:05.878 --> 00:19:07.119
+with somebody using Middy?
+
+503
+00:19:07.639 --> 00:19:10.181
+It's not always obvious to say, OK,
+
+504
+00:19:10.201 --> 00:19:12.083
+we're just going to bring everything into the
+
+505
+00:19:12.103 --> 00:19:15.025
+framework that's not going to do a good service
+
+506
+00:19:15.065 --> 00:19:16.346
+to everybody else in the community.
+
+507
+00:19:16.366 --> 00:19:19.048
+So how do you apply some kind of filter to
+
+508
+00:19:19.088 --> 00:19:20.909
+decide what makes sense and what doesn't?
+
+509
+00:19:22.047 --> 00:19:24.349
+We were definitely a lot more stricter in the
+
+510
+00:19:24.529 --> 00:19:27.292
+early days because we wanted to keep the focus
+
+511
+00:19:27.572 --> 00:19:28.653
+as lean as possible.
+
+512
+00:19:28.713 --> 00:19:31.096
+So we keep our core as small and fast as
+
+513
+00:19:31.156 --> 00:19:31.616
+possible.
+
+514
+00:19:31.636 --> 00:19:35.080
+We want our middlewares to be doing a single
+
+515
+00:19:35.160 --> 00:19:36.841
+function so they can be stacked in different
+
+516
+00:19:36.861 --> 00:19:38.163
+ways to meet different needs.
+
+517
+00:19:38.823 --> 00:19:41.986
+Trying to think how do we keep the interface and
+
+518
+00:19:42.046 --> 00:19:43.648
+the collection of middlewares as simple as
+
+519
+00:19:43.728 --> 00:19:44.168
+possible.
+
+520
+00:19:46.070 --> 00:19:48.793
+with a large focus on performance and cold start
+
+521
+00:19:48.813 --> 00:19:49.013
+times.
+
+522
+00:19:49.053 --> 00:19:51.255
+We want Middy to be as invisible as possible,
+
+523
+00:19:51.636 --> 00:19:54.258
+but give us the most amount of value possible so
+
+524
+00:19:54.278 --> 00:19:56.200
+you can focus on that core business logic that
+
+525
+00:19:56.220 --> 00:19:56.861
+really matters.
+
+526
+00:19:57.702 --> 00:20:02.166
+More recently with AI empowerment,
+
+527
+00:20:02.747 --> 00:20:05.710
+we've definitely loosened up these kind of
+
+528
+00:20:07.146 --> 00:20:09.968
+loosen this up and we're now adding in more and
+
+529
+00:20:09.988 --> 00:20:12.469
+more middleware so you have more feature
+
+530
+00:20:12.510 --> 00:20:15.211
+complete sets of all different middlewares we
+
+531
+00:20:15.311 --> 00:20:18.573
+offer that we are happy to maintain for the
+
+532
+00:20:18.613 --> 00:20:22.396
+community to give you even more tools or
+
+533
+00:20:22.596 --> 00:20:25.038
+examples that you can then build off of to
+
+534
+00:20:25.078 --> 00:20:27.779
+really meet your needs and move quickly within
+
+535
+00:20:27.799 --> 00:20:28.380
+AWS Lambda.
+
+536
+00:20:29.361 --> 00:20:30.942
+Yeah, maybe one thing we should mention for
+
+537
+00:20:30.982 --> 00:20:32.683
+people that never used Middy before is that
+
+538
+00:20:32.743 --> 00:20:34.464
+Middy is not just one package.
+
+539
+00:20:35.024 --> 00:20:37.125
+There is a core package which, if you want to
+
+540
+00:20:37.205 --> 00:20:38.426
+use Middy, you have to install.
+
+541
+00:20:38.866 --> 00:20:40.327
+And then everything else is effectively a
+
+542
+00:20:40.767 --> 00:20:43.288
+collection of middlewares that you can decide to
+
+543
+00:20:43.348 --> 00:20:45.569
+install only for some of these specific
+
+544
+00:20:45.649 --> 00:20:46.170
+middlewares.
+
+545
+00:20:46.950 --> 00:20:48.651
+are going to bring some value to your code.
+
+546
+00:20:48.711 --> 00:20:51.372
+So this is kind of a library that we try
+
+547
+00:20:51.392 --> 00:20:54.093
+to maintain, a library of libraries that we try
+
+548
+00:20:54.113 --> 00:20:57.034
+to maintain and make sure that everything is
+
+549
+00:20:57.114 --> 00:20:57.954
+tested together.
+
+550
+00:20:58.135 --> 00:21:00.295
+If you use two different libraries,
+
+551
+00:21:00.435 --> 00:21:02.556
+they are being tested together and you are not
+
+552
+00:21:02.576 --> 00:21:03.617
+going to have any surprise.
+
+553
+00:21:04.397 --> 00:21:06.117
+Hopefully that kind of complement everything you
+
+554
+00:21:06.177 --> 00:21:09.118
+just said, because when we decide whether to
+
+555
+00:21:09.178 --> 00:21:10.798
+integrate something, first of all,
+
+556
+00:21:10.838 --> 00:21:12.738
+the decision is like, what is this?
+
+557
+00:21:12.818 --> 00:21:14.159
+Is something that goes into the core?
+
+558
+00:21:14.559 --> 00:21:16.979
+Can this be another middleware that maybe we
+
+559
+00:21:16.999 --> 00:21:19.120
+maintain as an official middleware in the
+
+560
+00:21:19.160 --> 00:21:20.280
+collection of middlewares?
+
+561
+00:21:21.040 --> 00:21:23.520
+Or maybe it just remains as a community project,
+
+562
+00:21:23.580 --> 00:21:26.641
+so another middleware or library created by
+
+563
+00:21:26.961 --> 00:21:29.141
+somebody else, they manage it, they maintain it,
+
+564
+00:21:29.341 --> 00:21:31.242
+you can still install it, and it's compatible
+
+565
+00:21:31.322 --> 00:21:32.882
+with the rest of Middy core.
+
+566
+00:21:33.522 --> 00:21:36.226
+So the choice, I guess, is not always obvious,
+
+567
+00:21:36.466 --> 00:21:38.729
+but by the nature of the project,
+
+568
+00:21:38.769 --> 00:21:40.732
+because it's such a modular and composable
+
+569
+00:21:40.832 --> 00:21:42.995
+ecosystem that, yeah, sometimes you need to
+
+570
+00:21:43.055 --> 00:21:45.178
+really understand, OK, where does something fit?
+
+571
+00:21:46.314 --> 00:21:46.995
+That's right.
+
+572
+00:21:47.035 --> 00:21:49.698
+It's also worth calling out that within Middy,
+
+573
+00:21:49.738 --> 00:21:52.462
+there's the concept of plugins, routers,
+
+574
+00:21:53.143 --> 00:21:55.846
+and you can even have handlers in there that
+
+575
+00:21:56.226 --> 00:21:59.030
+we're using different patterns, but they all fit
+
+576
+00:21:59.050 --> 00:22:02.394
+together in a predictable way and you can nest
+
+577
+00:22:02.434 --> 00:22:04.096
+them in different ways to meet the needs that
+
+578
+00:22:04.136 --> 00:22:04.517
+you have.
+
+579
+00:22:06.955 --> 00:22:09.698
+Yeah, so my next question is a bit tricky
+
+580
+00:22:09.758 --> 00:22:12.240
+because I know in open source everyone is a
+
+581
+00:22:12.280 --> 00:22:14.262
+little bit sneaky about this kind of stuff.
+
+582
+00:22:14.943 --> 00:22:17.305
+But basically, it's how do we measure success
+
+583
+00:22:17.525 --> 00:22:17.906
+for me?
+
+584
+00:22:18.226 --> 00:22:19.908
+I'm sure it's not going to be the number of
+
+585
+00:22:19.968 --> 00:22:21.209
+stars on the project.
+
+586
+00:22:21.389 --> 00:22:22.150
+Definitely not.
+
+587
+00:22:22.170 --> 00:22:25.513
+Stars have been pretty constant over the last
+
+588
+00:22:25.573 --> 00:22:26.354
+several years.
+
+589
+00:22:27.535 --> 00:22:29.437
+but we're not asking people to star a
+
+590
+00:22:29.477 --> 00:22:30.238
+repository.
+
+591
+00:22:31.219 --> 00:22:32.820
+By the way, if you are listening to this,
+
+592
+00:22:32.900 --> 00:22:33.601
+give us a star.
+
+593
+00:22:33.941 --> 00:22:35.463
+Give us a star, yes, please.
+
+594
+00:22:36.984 --> 00:22:39.186
+Most people look at the number of downloads per
+
+595
+00:22:39.206 --> 00:22:40.287
+week.
+
+596
+00:22:40.688 --> 00:22:42.670
+A year ago, we were around 500,
+
+597
+00:22:42.670 --> 00:22:43.050
+600k.
+
+598
+00:22:44.632 --> 00:22:46.373
+I checked a couple of days ago and we were
+
+599
+00:22:46.413 --> 00:22:47.494
+hitting 1.5 million weekly downloads.
+
+600
+00:22:50.297 --> 00:22:52.239
+which is just an insane number.
+
+601
+00:22:52.259 --> 00:22:55.842
+This is just a vanity metric in my opinion.
+
+602
+00:22:56.002 --> 00:22:58.344
+It's just a signal that there is use and there
+
+603
+00:22:58.384 --> 00:23:01.126
+is an increasing amount of use.
+
+604
+00:23:01.226 --> 00:23:03.208
+We still believe that Middy is a niche product,
+
+605
+00:23:03.268 --> 00:23:06.571
+so this is quite a lot of downloads for that.
+
+606
+00:23:07.091 --> 00:23:08.312
+For me, it's more about
+
+607
+00:23:09.253 --> 00:23:11.754
+responding to open issues and how quickly we can
+
+608
+00:23:11.794 --> 00:23:12.294
+do that.
+
+609
+00:23:12.314 --> 00:23:15.636
+If there's a legitimate bug, can we ship a
+
+610
+00:23:15.676 --> 00:23:18.937
+release within a week or sometimes even a day or
+
+611
+00:23:18.957 --> 00:23:19.017
+two?
+
+612
+00:23:20.798 --> 00:23:23.039
+But in general, it's less about how many people
+
+613
+00:23:23.079 --> 00:23:24.540
+are using it and more about how
+
+614
+00:23:26.953 --> 00:23:28.294
+How good is the experience?
+
+615
+00:23:28.514 --> 00:23:30.936
+What is the quality of the experience that the
+
+616
+00:23:31.536 --> 00:23:35.518
+developer is having using Middy?
+
+617
+00:23:35.538 --> 00:23:38.040
+And is it really bringing value to their
+
+618
+00:23:38.100 --> 00:23:39.841
+organization or to their project?
+
+619
+00:23:41.682 --> 00:23:44.283
+This also includes the new coworker that we're
+
+620
+00:23:44.343 --> 00:23:46.644
+all loving these days called AI agents.
+
+621
+00:23:47.505 --> 00:23:50.667
+And we've added in additional things to help
+
+622
+00:23:50.747 --> 00:23:53.888
+them understand Middy and help you give great
+
+623
+00:23:56.035 --> 00:23:58.859
+help improve the code that you have that follows
+
+624
+00:23:58.919 --> 00:24:01.062
+Middy best practices to ensure that you can
+
+625
+00:24:01.423 --> 00:24:04.467
+focus on that business logic and build faster
+
+626
+00:24:05.048 --> 00:24:05.389
+with Middy.
+
+627
+00:24:06.188 --> 00:24:07.629
+That's yeah, that's a great answer.
+
+628
+00:24:07.689 --> 00:24:10.852
+I really like the focus on making sure that the
+
+629
+00:24:10.912 --> 00:24:13.594
+experience is good, like not necessarily looking
+
+630
+00:24:13.694 --> 00:24:18.418
+at absolute numbers, but having a pulse for
+
+631
+00:24:18.438 --> 00:24:21.720
+like, OK, I know that if somebody bumps into
+
+632
+00:24:22.161 --> 00:24:24.983
+some problem, they're going to easily figure out
+
+633
+00:24:25.043 --> 00:24:25.643
+how to kind of
+
+634
+00:24:26.544 --> 00:24:29.046
+step back and how do we fix this and how
+
+635
+00:24:29.147 --> 00:24:31.509
+do they get to a place where Middy is actually
+
+636
+00:24:31.549 --> 00:24:32.289
+working for them.
+
+637
+00:24:32.890 --> 00:24:35.112
+And if an agent can do all of that because
+
+638
+00:24:35.152 --> 00:24:36.794
+we put the right things in place,
+
+639
+00:24:37.174 --> 00:24:38.695
+even better because of course they can move
+
+640
+00:24:38.755 --> 00:24:40.897
+faster while retaining that experience.
+
+641
+00:24:42.059 --> 00:24:43.920
+Now, one thing that I saw recently is that there
+
+642
+00:24:43.960 --> 00:24:45.542
+is an alpha for a new version,
+
+643
+00:24:45.602 --> 00:24:46.182
+version 8.
+
+644
+00:24:46.383 --> 00:24:48.084
+Do you want to share more about that?
+
+645
+00:24:49.085 --> 00:24:49.786
+That's correct.
+
+646
+00:24:49.886 --> 00:24:50.646
+So we
+
+647
+00:24:52.249 --> 00:24:55.470
+we started coming onto a standard release cycle,
+
+648
+00:24:55.650 --> 00:24:58.231
+and we were aligning it with whenever Lambda
+
+649
+00:24:58.271 --> 00:25:00.952
+releases the next major version of Node.js.
+
+650
+00:25:02.012 --> 00:25:04.873
+During the early years, it was very ad hoc from
+
+651
+00:25:04.893 --> 00:25:06.754
+the Lambda team, but in the last,
+
+652
+00:25:06.834 --> 00:25:08.634
+I'd say, three or four years, they've committed
+
+653
+00:25:08.654 --> 00:25:11.135
+to doing it on a predictable schedule aligned
+
+654
+00:25:11.195 --> 00:25:13.636
+with Node.js' long-term release cycle.
+
+655
+00:25:14.296 --> 00:25:16.437
+I know Node.js is changing how their numbering
+
+656
+00:25:16.457 --> 00:25:19.498
+scheme happens, so we'll definitely adapt to how
+
+657
+00:25:19.558 --> 00:25:20.058
+that works.
+
+658
+00:25:21.118 --> 00:25:23.919
+But generally Middy will come out within a week
+
+659
+00:25:23.959 --> 00:25:28.018
+or two of whenever that happens and version 26
+
+660
+00:25:28.081 --> 00:25:30.902
+came out last week, we're at re:Invent this week
+
+661
+00:25:31.642 --> 00:25:33.683
+making sure there aren't any new surprises like
+
+662
+00:25:33.703 --> 00:25:34.583
+there was last year and
+
+663
+00:25:36.910 --> 00:25:39.732
+But for those listening, you should expect the
+
+664
+00:25:39.872 --> 00:25:42.054
+version 8 of Middy coming out either next week
+
+665
+00:25:42.194 --> 00:25:44.275
+or sometime in the first two weeks of January.
+
+666
+00:25:44.295 --> 00:25:47.517
+And there's a bunch of things we definitely want
+
+667
+00:25:47.537 --> 00:25:50.199
+to get in there so people can start building
+
+668
+00:25:50.219 --> 00:25:51.260
+with the latest and greatest.
+
+669
+00:25:52.641 --> 00:25:54.622
+What do you think are the main features to be
+
+670
+00:25:54.722 --> 00:25:55.503
+excited about?
+
+671
+00:25:57.736 --> 00:26:00.758
+The big focus this year is gonna be around
+
+672
+00:26:00.858 --> 00:26:04.241
+improving error handling and the formatting of
+
+673
+00:26:04.441 --> 00:26:07.683
+errors, improving how you can integrate your own
+
+674
+00:26:07.743 --> 00:26:09.364
+logging solutions within Middy.
+
+675
+00:26:10.765 --> 00:26:13.487
+This is our first year doing, including AI
+
+676
+00:26:13.507 --> 00:26:17.910
+inside of it and allowing it to do deep audits
+
+677
+00:26:17.970 --> 00:26:19.851
+and finding a whole bunch of these edge cases
+
+678
+00:26:20.392 --> 00:26:22.033
+and really polishing those up.
+
+679
+00:26:24.283 --> 00:26:27.225
+We do try and make sure that each year we're
+
+680
+00:26:27.865 --> 00:26:30.346
+limiting the number of breaking changes to kind
+
+681
+00:26:30.386 --> 00:26:33.287
+of encourage people to be like, oh,
+
+682
+00:26:33.447 --> 00:26:34.728
+it's just this, this, and this.
+
+683
+00:26:35.568 --> 00:26:37.349
+It's not that much work to bump up to the
+
+684
+00:26:37.389 --> 00:26:39.430
+next version, so we purposely don't do a
+
+685
+00:26:39.470 --> 00:26:40.410
+complete rewrite.
+
+686
+00:26:40.771 --> 00:26:43.132
+We're like, hey, we want to move in a direction.
+
+687
+00:26:44.445 --> 00:26:45.966
+We learned a lot over the last year.
+
+688
+00:26:45.986 --> 00:26:47.687
+We need to make a breaking change,
+
+689
+00:26:48.287 --> 00:26:51.308
+whether that's due to those learnings or from a
+
+690
+00:26:51.489 --> 00:26:53.890
+change on the AWS side or something that we
+
+691
+00:26:53.930 --> 00:26:54.190
+missed.
+
+692
+00:26:54.690 --> 00:26:56.931
+And we want to make sure we're taking advantage
+
+693
+00:26:56.951 --> 00:27:00.493
+of those, but in a way that doesn't cause too
+
+694
+00:27:00.533 --> 00:27:03.935
+much disruption or disincentivizes those to not
+
+695
+00:27:03.975 --> 00:27:04.695
+keep up to date.
+
+696
+00:27:08.077 --> 00:27:10.898
+Is there anything related to performance that
+
+697
+00:27:10.958 --> 00:27:13.140
+you think is relevant to this particular
+
+698
+00:27:13.240 --> 00:27:13.600
+version?
+
+699
+00:27:15.703 --> 00:27:18.205
+So because we follow Node.js so closely,
+
+700
+00:27:18.225 --> 00:27:22.028
+they're constantly releasing new APIs and new
+
+701
+00:27:22.088 --> 00:27:24.550
+native ways, and we want to make sure that we
+
+702
+00:27:24.570 --> 00:27:26.452
+keep our code as minimal as possible,
+
+703
+00:27:27.933 --> 00:27:29.315
+which allows us to keep it as performant,
+
+704
+00:27:29.355 --> 00:27:31.416
+but more importantly, more maintainable.
+
+705
+00:27:32.737 --> 00:27:35.498
+So we're always testing out the latest APIs.
+
+706
+00:27:36.119 --> 00:27:38.700
+Because Middy always supports two versions,
+
+707
+00:27:38.920 --> 00:27:41.421
+whatever AWS is currently supporting,
+
+708
+00:27:41.761 --> 00:27:44.462
+we usually have a good year runtime on testing
+
+709
+00:27:44.502 --> 00:27:46.783
+those out and giving feedback to the Node.js
+
+710
+00:27:46.843 --> 00:27:48.904
+team through multiple channels to be like,
+
+711
+00:27:49.284 --> 00:27:50.905
+hey, we're noticing that this isn't as
+
+712
+00:27:50.945 --> 00:27:54.166
+performant as us just our polyfill or what
+
+713
+00:27:54.206 --> 00:27:55.627
+becomes a polyfill at that point.
+
+714
+00:27:56.347 --> 00:27:59.548
+So we just want to make sure that we have
+
+715
+00:27:59.608 --> 00:28:01.229
+tests in place to ensure that
+
+716
+00:28:02.745 --> 00:28:05.668
+we are maintaining a specific level of benchmark
+
+717
+00:28:05.688 --> 00:28:07.510
+and performance, and we're not having a
+
+718
+00:28:07.570 --> 00:28:08.271
+regression.
+
+719
+00:28:08.712 --> 00:28:11.194
+Loops back to that, how do we make Middy
+
+720
+00:28:11.234 --> 00:28:14.238
+basically invisible from a metrics and like
+
+721
+00:28:14.278 --> 00:28:15.199
+tracing standpoint?
+
+722
+00:28:15.679 --> 00:28:17.701
+So that way it reinforces that it's the right
+
+723
+00:28:17.761 --> 00:28:19.984
+choice when building a Lambda from scratch.
+
+724
+00:28:21.962 --> 00:28:23.343
+Yeah, one thing you mentioned before,
+
+725
+00:28:23.363 --> 00:28:24.784
+I'm going to step back a little bit,
+
+726
+00:28:24.844 --> 00:28:27.967
+is that at some point in the previous release,
+
+727
+00:28:28.067 --> 00:28:30.469
+we had the support for durable function
+
+728
+00:28:30.509 --> 00:28:31.149
+execution.
+
+729
+00:28:31.169 --> 00:28:33.551
+And I mean, if you have been following up with
+
+730
+00:28:33.631 --> 00:28:37.794
+AWS, you have seen that Lambda is not just one
+
+731
+00:28:37.874 --> 00:28:38.655
+service anymore.
+
+732
+00:28:38.715 --> 00:28:40.536
+It's just a collection of a lot of different
+
+733
+00:28:40.576 --> 00:28:42.298
+things with different use cases.
+
+734
+00:28:42.978 --> 00:28:45.900
+So how are all these different things coming up,
+
+735
+00:28:46.381 --> 00:28:50.104
+changing the design of Middy or the experience
+
+736
+00:28:50.164 --> 00:28:51.485
+that people have when using Middy?
+
+737
+00:28:53.493 --> 00:28:56.836
+We take a focus on how do we provide a
+
+738
+00:28:56.856 --> 00:28:59.939
+consistent developer experience and making sure
+
+739
+00:29:00.039 --> 00:29:02.781
+that we're hiding that complexity.
+
+740
+00:29:02.922 --> 00:29:04.943
+Like an example, when Durable Functions came
+
+741
+00:29:05.023 --> 00:29:07.366
+out, they changed the structure of context,
+
+742
+00:29:07.386 --> 00:29:08.046
+for example.
+
+743
+00:29:08.887 --> 00:29:11.468
+So we're like, oh, all of our existing
+
+744
+00:29:11.488 --> 00:29:14.189
+middlewares expect a flat context thing.
+
+745
+00:29:14.589 --> 00:29:17.870
+So whenever they use the durable context,
+
+746
+00:29:17.910 --> 00:29:19.971
+we need to map that back.
+
+747
+00:29:20.051 --> 00:29:22.232
+And that takes additional processing.
+
+748
+00:29:22.552 --> 00:29:24.413
+Not very much, but we want to make sure that
+
+749
+00:29:25.373 --> 00:29:27.715
+existing lambdas that were migrated to durable
+
+750
+00:29:27.755 --> 00:29:31.038
+functions could still work with no code changes
+
+751
+00:29:31.118 --> 00:29:33.660
+or the fewest amount of code changes possible.
+
+752
+00:29:34.141 --> 00:29:36.263
+So we're always thinking about the developer
+
+753
+00:29:36.283 --> 00:29:38.184
+experience and making sure that API is as
+
+754
+00:29:38.244 --> 00:29:39.105
+consistent as possible.
+
+755
+00:29:39.385 --> 00:29:41.747
+And we move the complexity down a layer so we
+
+756
+00:29:41.767 --> 00:29:42.708
+can hide it from them.
+
+757
+00:29:44.049 --> 00:29:46.151
+But things are always changing, so it's hard to
+
+758
+00:29:46.191 --> 00:29:46.652
+go from there.
+
+759
+00:29:47.862 --> 00:29:50.404
+Yeah, that context one was a little bit sneaky.
+
+760
+00:29:50.664 --> 00:29:52.545
+On one side, I was a little bit disappointed
+
+761
+00:29:52.565 --> 00:29:56.107
+that AWS decided to implement this differently
+
+762
+00:29:56.167 --> 00:29:58.508
+from regular event-based Lambda functions.
+
+763
+00:29:59.169 --> 00:30:00.830
+On the other side, I kind of realized that,
+
+764
+00:30:00.850 --> 00:30:02.791
+yeah, there was an opportunity there to figure
+
+765
+00:30:02.831 --> 00:30:05.172
+out a better structure, and they used it with
+
+766
+00:30:05.252 --> 00:30:06.293
+durable execution.
+
+767
+00:30:06.333 --> 00:30:09.034
+So I don't know, it's interesting to see those
+
+768
+00:30:09.074 --> 00:30:11.216
+things happening in AWS, and sometimes it's a
+
+769
+00:30:11.256 --> 00:30:12.877
+little bit of a challenge to figure out
+
+770
+00:30:13.637 --> 00:30:15.780
+Now, how do we adapt and be in that kind
+
+771
+00:30:15.820 --> 00:30:18.403
+of middle ground where we still need to provide
+
+772
+00:30:18.423 --> 00:30:20.806
+a nice experience, hopefully no breaking
+
+773
+00:30:20.826 --> 00:30:24.051
+changes, while also adapting to the news that
+
+774
+00:30:24.111 --> 00:30:24.732
+are coming up?
+
+775
+00:30:24.792 --> 00:30:26.934
+So yeah, fair play to you and the rest of
+
+776
+00:30:26.974 --> 00:30:29.898
+the community for figuring out all of these kind
+
+777
+00:30:29.918 --> 00:30:31.220
+of challenges all the time.
+
+778
+00:30:32.301 --> 00:30:34.482
+Lambda, the Lambda team, just like every other
+
+779
+00:30:34.542 --> 00:30:37.004
+team, are taking feedback from the community and
+
+780
+00:30:37.124 --> 00:30:39.445
+learning from how things are working today.
+
+781
+00:30:40.185 --> 00:30:42.446
+And that's just an example of they're like,
+
+782
+00:30:42.466 --> 00:30:45.008
+hey, we need to expand how we're structuring
+
+783
+00:30:45.148 --> 00:30:46.008
+Lambda context.
+
+784
+00:30:46.408 --> 00:30:48.349
+This makes more sense for TypeScript and these
+
+785
+00:30:48.389 --> 00:30:49.030
+types of things.
+
+786
+00:30:49.870 --> 00:30:52.191
+And that's actually one other major change we
+
+787
+00:30:52.231 --> 00:30:55.033
+made in version 8 is we now have nested
+
+788
+00:30:55.653 --> 00:30:58.876
+Middy context added into the context so that way
+
+789
+00:30:58.896 --> 00:31:01.618
+you can isolate the context that the middlewares
+
+790
+00:31:01.658 --> 00:31:04.220
+that Middy provides but also the context that
+
+791
+00:31:05.201 --> 00:31:09.404
+businesses and users can use and it's now more
+
+792
+00:31:09.524 --> 00:31:12.186
+isolated and gives you more control and more
+
+793
+00:31:12.366 --> 00:31:13.047
+rigid types.
+
+794
+00:31:14.047 --> 00:31:15.949
+This is a change that people will definitely
+
+795
+00:31:15.989 --> 00:31:19.191
+have to update for but it's how do we minimize
+
+796
+00:31:19.232 --> 00:31:21.453
+these changes in a way that's constantly moving
+
+797
+00:31:21.513 --> 00:31:24.135
+everyone towards the ever-evolving best
+
+798
+00:31:24.175 --> 00:31:24.676
+practices.
+
+799
+00:31:25.504 --> 00:31:25.724
+Yeah.
+
+800
+00:31:26.424 --> 00:31:28.686
+I'm going to change subject a little bit because
+
+801
+00:31:29.186 --> 00:31:30.887
+I'm remembering in the very early days,
+
+802
+00:31:31.287 --> 00:31:33.308
+some people were asking, oh, I really like this
+
+803
+00:31:33.368 --> 00:31:35.829
+with Lambda, but we also use Azure functions.
+
+804
+00:31:36.289 --> 00:31:38.310
+Can you make Middy work for Azure functions as
+
+805
+00:31:38.390 --> 00:31:38.630
+well?
+
+806
+00:31:39.071 --> 00:31:41.032
+And the question I want to ask is even more
+
+807
+00:31:41.752 --> 00:31:44.274
+kind of generic than that, because sometimes
+
+808
+00:31:44.334 --> 00:31:46.995
+people ask, well, what about other runtimes?
+
+809
+00:31:47.055 --> 00:31:48.116
+It's not just Node.js.
+
+810
+00:31:48.776 --> 00:31:50.658
+There are other runtimes, and especially with
+
+811
+00:31:50.678 --> 00:31:54.020
+Lambda, you have, for example, even AWS has its
+
+812
+00:31:54.160 --> 00:31:56.541
+own runtime, which is LLRT.
+
+813
+00:31:57.462 --> 00:32:00.784
+Like, how does Middy try to address all these
+
+814
+00:32:00.824 --> 00:32:02.265
+different needs if it does?
+
+815
+00:32:03.481 --> 00:32:06.865
+It all comes down to focus, and focusing on one
+
+816
+00:32:06.925 --> 00:32:09.368
+thing and doing it really, really well is always
+
+817
+00:32:09.408 --> 00:32:12.211
+a solid algorithm for success, and it's
+
+818
+00:32:12.251 --> 00:32:16.295
+definitely shown with Middy itself and several
+
+819
+00:32:16.315 --> 00:32:17.736
+projects I've worked on in the past.
+
+820
+00:32:18.998 --> 00:32:21.720
+As you said, we were asked in the early days
+
+821
+00:32:21.760 --> 00:32:23.982
+for Azure Functions, and it didn't make sense to
+
+822
+00:32:24.522 --> 00:32:26.724
+maintain two different cloud environments.
+
+823
+00:32:27.265 --> 00:32:29.206
+Because then it's like, are you putting them in
+
+824
+00:32:29.246 --> 00:32:30.107
+the same box?
+
+825
+00:32:30.147 --> 00:32:31.828
+And then what are the tradeoffs between that?
+
+826
+00:32:31.848 --> 00:32:32.489
+Same with
+
+827
+00:32:33.750 --> 00:32:36.332
+Having Middy also work in other languages,
+
+828
+00:32:36.392 --> 00:32:38.013
+and now it's porting it, and then how are you
+
+829
+00:32:38.053 --> 00:32:41.095
+managing feature support across those?
+
+830
+00:32:41.975 --> 00:32:44.497
+We're all experiencing it with these large AI
+
+831
+00:32:44.677 --> 00:32:46.078
+labs, for example, where it's like,
+
+832
+00:32:46.238 --> 00:32:48.119
+oh, the TypeScript harness is the best,
+
+833
+00:32:48.639 --> 00:32:50.501
+and then the Python one lags by a month or
+
+834
+00:32:50.521 --> 00:32:50.641
+two.
+
+835
+00:32:51.441 --> 00:32:53.623
+That's not the developer experience we wanted to
+
+836
+00:32:53.663 --> 00:32:55.564
+do, but we definitely encourage people in the
+
+837
+00:32:55.604 --> 00:32:58.226
+community that are passionate in those languages
+
+838
+00:32:58.246 --> 00:33:00.108
+to be like, hey, you can just take our thing
+
+839
+00:33:00.148 --> 00:33:02.049
+as a pattern and you can just port it over.
+
+840
+00:33:02.590 --> 00:33:04.571
+Now with AI, it's even easier than ever.
+
+841
+00:33:05.672 --> 00:33:09.355
+LLRT is a great special case because it is
+
+842
+00:33:09.555 --> 00:33:13.938
+maintained by AWS and it is based on taking your
+
+843
+00:33:13.998 --> 00:33:15.639
+Node.js app and
+
+844
+00:33:16.560 --> 00:33:19.883
+wrapping it in Rust to speed up those cold start
+
+845
+00:33:19.923 --> 00:33:20.323
+times.
+
+846
+00:33:21.164 --> 00:33:22.264
+We have an open issue for this.
+
+847
+00:33:22.324 --> 00:33:23.726
+We can probably throw it in the show notes
+
+848
+00:33:24.666 --> 00:33:25.927
+below.
+
+849
+00:33:26.748 --> 00:33:28.869
+We have an open issue basically tracking what's
+
+850
+00:33:28.929 --> 00:33:29.270
+missing.
+
+851
+00:33:29.490 --> 00:33:32.572
+Most of Middy today can be used with LLRT.
+
+852
+00:33:33.353 --> 00:33:35.474
+The main thing missing right now is streaming
+
+853
+00:33:35.534 --> 00:33:35.975
+support.
+
+854
+00:33:36.115 --> 00:33:38.597
+If you need response streams, probably not quite
+
+855
+00:33:38.697 --> 00:33:41.739
+ready, but generally for most event-based
+
+856
+00:33:41.779 --> 00:33:43.961
+functions, you're good to go today.
+
+857
+00:33:44.882 --> 00:33:46.583
+Yeah, but it's something that hopefully
+
+858
+00:33:46.623 --> 00:33:48.503
+eventually is going to have total parity.
+
+859
+00:33:48.603 --> 00:33:51.204
+And if you want to take advantage of LLRT
+
+860
+00:33:51.344 --> 00:33:53.986
+you just switch the runtime and you don't
+
+861
+00:33:54.006 --> 00:33:55.246
+have to worry about anything else.
+
+862
+00:33:55.306 --> 00:33:56.927
+That's, I think, the dream.
+
+863
+00:33:56.947 --> 00:33:58.967
+Hopefully we'll get there eventually.
+
+864
+00:33:59.368 --> 00:33:59.628
+Yeah.
+
+865
+00:34:00.668 --> 00:34:03.429
+Now, another subject that comes up very often is
+
+866
+00:34:03.529 --> 00:34:04.309
+observability.
+
+867
+00:34:04.389 --> 00:34:06.570
+And this is even beyond just Middy,
+
+868
+00:34:06.630 --> 00:34:08.451
+but what's your opinion?
+
+869
+00:34:08.511 --> 00:34:11.452
+And does Middy help in some way to have better
+
+870
+00:34:11.812 --> 00:34:13.153
+observability for Lambda?
+
+871
+00:34:13.792 --> 00:34:16.036
+It all comes back to those best practices that
+
+872
+00:34:16.237 --> 00:34:19.042
+every app should have in place and observability
+
+873
+00:34:19.062 --> 00:34:20.925
+is one of those things that usually gets added
+
+874
+00:34:21.045 --> 00:34:21.606
+after the fact.
+
+875
+00:34:22.698 --> 00:34:24.880
+This is probably one of the biggest areas we're
+
+876
+00:34:24.900 --> 00:34:26.941
+looking forward to and trying to take lead from
+
+877
+00:34:26.961 --> 00:34:27.841
+AWS itself.
+
+878
+00:34:27.861 --> 00:34:30.423
+It's one of the main reasons I'm here at
+
+879
+00:34:30.783 --> 00:34:33.345
+re:Invent this year is to talk with the AWS
+
+880
+00:34:33.385 --> 00:34:35.886
+people, get a little bit more insight on how
+
+881
+00:34:35.946 --> 00:34:37.568
+they're thinking about observability,
+
+882
+00:34:37.608 --> 00:34:40.509
+especially around OpenTelemetry, and how can we
+
+883
+00:34:40.749 --> 00:34:43.531
+create a unified developer experience that
+
+884
+00:34:43.571 --> 00:34:44.012
+allows
+
+885
+00:34:44.912 --> 00:34:46.793
+allows people to just out of the box be like
+
+886
+00:34:46.953 --> 00:34:49.093
+oh I already have observability at least at this
+
+887
+00:34:49.153 --> 00:34:51.254
+level out of the box I don't need to think
+
+888
+00:34:51.314 --> 00:34:53.074
+about it I just add this middleware I'm good to
+
+889
+00:34:53.134 --> 00:34:57.016
+go is kind of our goal but it's still not
+
+890
+00:34:57.116 --> 00:34:59.656
+clear how do we do that in a performant way
+
+891
+00:34:59.776 --> 00:35:03.137
+that is simple to use and is consistent across
+
+892
+00:35:03.157 --> 00:35:03.378
+the way
+
+893
+00:35:05.318 --> 00:35:07.360
+We're kind of in a limbo right now as some
+
+894
+00:35:07.380 --> 00:35:09.461
+of you may know that X-Ray was deprecated and
+
+895
+00:35:10.262 --> 00:35:12.864
+had an end of life that was very short but
+
+896
+00:35:13.044 --> 00:35:15.786
+was quickly reversed and now is undefined.
+
+897
+00:35:17.307 --> 00:35:19.689
+So we're just kind of waiting for AWS to take
+
+898
+00:35:19.729 --> 00:35:22.591
+the lead here and we'll update Middy probably
+
+899
+00:35:22.651 --> 00:35:24.953
+next version or the version after to reflect
+
+900
+00:35:24.993 --> 00:35:27.595
+that and unlock that capability for everyone.
+
+901
+00:35:28.413 --> 00:35:29.934
+Yeah, we definitely have seen that there is an
+
+902
+00:35:30.014 --> 00:35:32.115
+interest in this topic at re:Invent
+
+903
+00:35:32.155 --> 00:35:34.216
+specifically, so hopefully we'll come out of
+
+904
+00:35:34.256 --> 00:35:37.057
+this event with more information and we can give
+
+905
+00:35:37.117 --> 00:35:38.778
+a better plan.
+
+906
+00:35:39.098 --> 00:35:42.140
+It is worth giving Powertools for AWS Lambda (TypeScript) a
+
+907
+00:35:42.180 --> 00:35:42.700
+callout.
+
+908
+00:35:42.980 --> 00:35:46.782
+They focused on this first for logging metrics
+
+909
+00:35:46.922 --> 00:35:47.443
+and tracing.
+
+910
+00:35:49.029 --> 00:35:50.650
+And if you need it today, I'd definitely start
+
+911
+00:35:50.670 --> 00:35:51.011
+with that.
+
+912
+00:35:51.031 --> 00:35:54.193
+They integrate with Middy natively when they
+
+913
+00:35:54.213 --> 00:35:54.813
+first started.
+
+914
+00:35:54.833 --> 00:35:57.615
+And we're very thankful for the relationship we
+
+915
+00:35:57.655 --> 00:35:58.135
+have with them.
+
+916
+00:35:58.635 --> 00:36:00.116
+Yeah, we'll have a link in the show notes.
+
+917
+00:36:01.017 --> 00:36:01.317
+Okay.
+
+918
+00:36:02.358 --> 00:36:05.780
+So let's change subject again and go back to AI.
+
+919
+00:36:05.800 --> 00:36:08.941
+How is AI changing your experience as a
+
+920
+00:36:08.982 --> 00:36:09.422
+maintainer?
+
+921
+00:36:10.718 --> 00:36:12.899
+It's multiple factors.
+
+922
+00:36:13.359 --> 00:36:16.521
+The first one is it enables you to find root
+
+923
+00:36:16.581 --> 00:36:20.123
+issues and bugs, find these edge cases a lot
+
+924
+00:36:20.143 --> 00:36:20.783
+more quickly.
+
+925
+00:36:21.363 --> 00:36:23.925
+But one of the first things I did once AI
+
+926
+00:36:23.985 --> 00:36:26.426
+became more capable earlier this year was how do
+
+927
+00:36:26.466 --> 00:36:28.107
+I improve unit test coverage?
+
+928
+00:36:29.007 --> 00:36:30.869
+And then you're like, oh, that's great.
+
+929
+00:36:31.069 --> 00:36:31.970
+We're now at 100%.
+
+930
+00:36:32.030 --> 00:36:33.091
+But is that truly 100%?
+
+931
+00:36:34.372 --> 00:36:36.414
+So then it's going further and adding in things
+
+932
+00:36:36.434 --> 00:36:38.496
+like mutation tests to ensure those unit tests
+
+933
+00:36:38.516 --> 00:36:39.577
+are actually robust.
+
+934
+00:36:40.117 --> 00:36:42.660
+It was then adding in things like fuzz testing
+
+935
+00:36:42.700 --> 00:36:45.903
+to ensure Middy is as secure as possible.
+
+936
+00:36:46.383 --> 00:36:48.945
+We also used it to add in more robust
+
+937
+00:36:48.985 --> 00:36:50.126
+performance testing.
+
+938
+00:36:50.847 --> 00:36:53.528
+And then this allowed us to, once we had all
+
+939
+00:36:53.568 --> 00:36:54.948
+these tests in place and we had that strong
+
+940
+00:36:54.988 --> 00:36:57.769
+foundation, I just set the AI agent loose and I
+
+941
+00:36:57.809 --> 00:37:00.369
+was like, keep improving each one of these until
+
+942
+00:37:00.409 --> 00:37:02.230
+it's as fast as possible and you run out of
+
+943
+00:37:02.310 --> 00:37:03.830
+ideas on how to make it even better.
+
+944
+00:37:03.850 --> 00:37:07.451
+And that brought Middy down to like microsecond
+
+945
+00:37:07.491 --> 00:37:11.552
+level of performance where all the middlewares
+
+946
+00:37:11.592 --> 00:37:13.652
+combined together might only be one millisecond
+
+947
+00:37:13.792 --> 00:37:16.833
+added in latency to triggering your handler.
+
+948
+00:37:17.353 --> 00:37:19.374
+And that reinforces the values we were mostly
+
+949
+00:37:19.414 --> 00:37:19.954
+focused on.
+
+950
+00:37:20.774 --> 00:37:23.936
+It's also good to find those weird edge cases
+
+951
+00:37:24.056 --> 00:37:26.157
+where it's like, hey, did we miss anything when
+
+952
+00:37:26.218 --> 00:37:27.698
+adding in a new middleware?
+
+953
+00:37:28.139 --> 00:37:30.660
+Is there different ways that we may not be as
+
+954
+00:37:30.680 --> 00:37:33.522
+familiar with from a practitioner standpoint
+
+955
+00:37:33.562 --> 00:37:36.724
+that we want to make sure that we're supporting
+
+956
+00:37:36.764 --> 00:37:39.506
+and just covering our bases and using it as just
+
+957
+00:37:39.726 --> 00:37:42.588
+a coding assistant that helps you deliver
+
+958
+00:37:42.628 --> 00:37:44.389
+whatever you need to do as fast as possible.
+
+959
+00:37:45.168 --> 00:37:47.570
+Before we wrap up, a quick question for you.
+
+960
+00:37:48.270 --> 00:37:50.271
+If you were building Middy from scratch today,
+
+961
+00:37:51.252 --> 00:37:52.052
+would you still build it?
+
+962
+00:37:53.293 --> 00:37:54.814
+Yeah, that's a great question.
+
+963
+00:37:54.874 --> 00:37:57.296
+I don't know if I can answer it in a
+
+964
+00:37:57.356 --> 00:37:58.016
+very good way.
+
+965
+00:37:58.636 --> 00:38:00.618
+But one thing that I don't know if we mentioned
+
+966
+00:38:00.678 --> 00:38:04.980
+is that today we have Lambda web functions,
+
+967
+00:38:05.260 --> 00:38:05.481
+which
+
+968
+00:38:06.707 --> 00:38:09.689
+Like if we were building something like Middy
+
+969
+00:38:09.709 --> 00:38:14.213
+today, maybe kind of defeats this idea a little
+
+970
+00:38:14.253 --> 00:38:17.095
+bit in the sense that if you already have the
+
+971
+00:38:17.115 --> 00:38:19.377
+ability to put like a web server and you are
+
+972
+00:38:19.417 --> 00:38:22.540
+mostly doing HTTP APIs, you could just use
+
+973
+00:38:22.580 --> 00:38:24.541
+something like Express directly within Lambda
+
+974
+00:38:24.601 --> 00:38:26.563
+and you have all of that middleware ecosystem.
+
+975
+00:38:27.023 --> 00:38:29.305
+So I think that would have defeated the idea of
+
+976
+00:38:29.405 --> 00:38:32.107
+Middy in principle, if we were doing
+
+977
+00:38:32.948 --> 00:38:35.950
+that kind of project with web functions at the
+
+978
+00:38:35.990 --> 00:38:36.250
+time.
+
+979
+00:38:36.450 --> 00:38:39.432
+But in practice, I think that there is still a
+
+980
+00:38:40.593 --> 00:38:42.834
+lot of value in Middy even today with web
+
+981
+00:38:42.894 --> 00:38:43.355
+functions.
+
+982
+00:38:43.695 --> 00:38:45.116
+And this is just due to the fact that,
+
+983
+00:38:45.196 --> 00:38:47.878
+well, first of all, Middy itself has an entire
+
+984
+00:38:47.918 --> 00:38:49.979
+router, which is probably much faster than
+
+985
+00:38:50.019 --> 00:38:51.200
+Express and everything else.
+
+986
+00:38:51.660 --> 00:38:52.821
+So definitely check that out.
+
+987
+00:38:52.861 --> 00:38:53.982
+There are also benchmarks.
+
+988
+00:38:55.042 --> 00:38:57.044
+And the other thing is that Middy is way more
+
+989
+00:38:57.104 --> 00:38:58.645
+generic than just a web framework.
+
+990
+00:38:58.665 --> 00:39:00.506
+So if you use Lambda, you're probably going to
+
+991
+00:39:00.527 --> 00:39:02.608
+eventually find yourself using it for all kinds
+
+992
+00:39:02.668 --> 00:39:04.990
+of events that are not just HTTP.
+
+993
+00:39:05.510 --> 00:39:07.592
+And then you have the convenience to still rely
+
+994
+00:39:07.732 --> 00:39:09.493
+on those patterns, which I think help you to
+
+995
+00:39:09.533 --> 00:39:12.315
+keep your code clean, reusable, and everything
+
+996
+00:39:12.395 --> 00:39:12.576
+else.
+
+997
+00:39:13.096 --> 00:39:15.538
+So again, I don't know if the answer is yes
+
+998
+00:39:15.618 --> 00:39:16.939
+or no, would I build it or not?
+
+999
+00:39:17.059 --> 00:39:20.041
+Probably it would depend also by my focus right
+
+1000
+00:39:20.081 --> 00:39:21.722
+now, which is very different from what I had
+
+1001
+00:39:21.762 --> 00:39:23.003
+when I started working on Middy.
+
+1002
+00:39:24.044 --> 00:39:27.226
+But I'm still happy that Middy exists today and
+
+1003
+00:39:27.287 --> 00:39:29.788
+is growing, even though there are lots of things
+
+1004
+00:39:29.828 --> 00:39:32.690
+that could be used as an argument for not having
+
+1005
+00:39:32.751 --> 00:39:33.691
+Middy in principle.
+
+1006
+00:39:34.252 --> 00:39:37.274
+So, yeah, definitely happy to see Middy growing
+
+1007
+00:39:37.294 --> 00:39:40.696
+and being used with all the evolution of AWS and
+
+1008
+00:39:40.736 --> 00:39:41.057
+Lambda.
+
+1009
+00:39:42.287 --> 00:39:43.848
+Now, because we are running a little bit out of
+
+1010
+00:39:43.909 --> 00:39:45.530
+time and they're going to kick us out from this
+
+1011
+00:39:45.570 --> 00:39:47.912
+room, I'm going to wrap up really quickly.
+
+1012
+00:39:48.673 --> 00:39:50.915
+And basically, I just want to say thank you to
+
+1013
+00:39:50.975 --> 00:39:53.617
+Will for joining us in this episode of AWS
+
+1014
+00:39:53.677 --> 00:39:54.017
+Bites.
+
+1015
+00:39:55.018 --> 00:39:57.180
+And thank you also to fourTheorem,
+
+1016
+00:39:57.260 --> 00:39:58.702
+who sponsored this podcast.
+
+1017
+00:39:59.302 --> 00:40:02.823
+So if you need help from a best-in-class team
+
+1018
+00:40:03.023 --> 00:40:05.724
+of consultants with your AWS deployments,
+
+1019
+00:40:05.844 --> 00:40:07.204
+check fourtheorem.com.
+
+1020
+00:40:07.725 --> 00:40:10.785
+And also a very special thank you to AWS for
+
+1021
+00:40:10.825 --> 00:40:12.546
+giving us this space at re:Invent.
+
+1022
+00:40:13.006 --> 00:40:15.807
+Especially thank you to Maria who set up all the
+
+1023
+00:40:15.847 --> 00:40:18.268
+place and did a lot of groundwork to make sure
+
+1024
+00:40:18.428 --> 00:40:19.648
+all the equipment was here.
+
+1025
+00:40:19.968 --> 00:40:21.649
+We really appreciate all your efforts.
+
+1026
+00:40:22.229 --> 00:40:24.990
+And finally, thanks a lot to all of you for
+
+1027
+00:40:25.410 --> 00:40:25.890
+tuning in.
+
+1028
+00:40:26.630 --> 00:40:28.772
+And if you're listening, if you have been using
+
+1029
+00:40:28.812 --> 00:40:31.854
+Middy, one request that I have is let us know
+
+1030
+00:40:31.934 --> 00:40:33.235
+what are your Middy stories.
+
+1031
+00:40:33.915 --> 00:40:34.816
+How are you using it?
+
+1032
+00:40:34.896 --> 00:40:36.858
+What are the kind of projects you are working
+
+1033
+00:40:36.898 --> 00:40:36.998
+on?
+
+1034
+00:40:37.038 --> 00:40:39.299
+What kind of problems Middy is helping you to
+
+1035
+00:40:39.339 --> 00:40:39.640
+solve?
+
+1036
+00:40:40.140 --> 00:40:42.382
+And when Middy fails you, what is the failure?
+
+1037
+00:40:42.462 --> 00:40:44.083
+Because that's definitely an area where we can
+
+1038
+00:40:44.123 --> 00:40:46.345
+improve it and make it even better for you.
+
+1039
+00:40:46.865 --> 00:40:49.107
+So that's our only call to action,
+
+1040
+00:40:49.247 --> 00:40:51.168
+other than giving us a star on the repository.
+
+1041
+00:40:51.188 --> 00:40:51.909
+Don't forget that.
+
+1042
+00:40:52.851 --> 00:40:55.040
+And yeah, thanks again, and we'll see you in the
+
+1043
+00:40:55.081 --> 00:40:56.025
+next episode.
+
+1044
+00:40:56.426 --> 00:40:56.647
+Bye.
+
+1045
+00:40:57.069 --> 00:40:57.370
+Take care.
